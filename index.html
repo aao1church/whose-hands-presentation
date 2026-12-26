@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505"><title>It Depends on Whose Hands It's In</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050505;color:#fff;font-family:Arial,Helvetica,sans-serif}.stage{position:relative;width:100vw;height:100vh;background:#050505;display:grid;place-items:center}.slide{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateX(2%);transition:.28s;pointer-events:none}.slide.active{opacity:1;transform:none;pointer-events:auto}.slide img{width:100%;height:100%;object-fit:contain}.fallback{max-width:1100px;padding:7vw;text-align:center;text-transform:uppercase;font-weight:900;font-size:clamp(2rem,7vw,6rem);line-height:1.06}.fallback em{font-style:normal;color:#f02b17}.hud{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:14px 20px;background:linear-gradient(transparent,rgba(0,0,0,.9));font-size:13px}.hud button{background:#191919;color:#fff;border:1px solid #555;border-radius:8px;padding:9px 13px;cursor:pointer}.hud button:hover{border-color:#f32d19}.bar{height:3px;background:#444;flex:1}.bar span{display:block;height:100%;background:#f32d19;width:5%}.count{min-width:54px;text-align:right}.hint{position:fixed;top:15px;right:18px;color:#aaa;font-size:12px}@media(max-width:600px){.hud{padding:10px;gap:7px}.hud button{padding:8px}}
+</style></head><body><main class="stage" id="stage"></main><div class="hint">← → / SPACE · F fullscreen</div><nav class="hud"><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button><div class="bar"><span id="progress"></span></div><span class="count" id="count">1 / 20</span><button id="full">⛶</button></nav>
+<script>
+const titles=[
+'IT DEPENDS ON WHOSE <em>HANDS</em> IT’S IN',
+'A <em>BASKETBALL</em> in my hands is worth about ₱1,400.00',
+'A basketball in <em>Stephen Curry’s</em> hands is worth about ₱22.4 Billion',
+'<em>BOXING GLOVES</em> in my hands are worth about ₱500.00',
+'Gloves in <em>Manny Pacquiao’s</em> hands are worth about ₱3.2 Billion',
+'A <em>TENNIS RACKET</em> in my hands is worth about ₱4,200.00',
+'A tennis racket in <em>Alex Eala’s</em> hands is worth about ₱900 Million',
+'A <em>ROD</em> in my hands will keep away a wild animal.',
+'A rod in <em>Moses’</em> hands will part a mighty sea.',
+'A <em>SLINGSHOT</em> in my hands is a kid’s toy.',
+'A slingshot in <em>David’s</em> hands is a mighty weapon.',
+'<em>2 FISH & 5 LOAVES OF BREAD</em> in my hands is a couple of fish sandwiches.',
+'Two fish and five loaves of bread in <em>Jesus’</em> hands fed five thousand people.',
+'<em>NAILS</em> in my hands could produce a birdhouse.',
+'Nails in <em>Jesus’</em> hands will bring salvation to the whole world.',
+'As you can see, it depends on whose hands it’s in.',
+'Put your concerns, worries, fears, hopes, families and relationships in God’s hands because…',
+'IT DEPENDS ON WHOSE <em>HANDS</em> IT’S IN',
+'This <em>MESSAGE</em> is now in your hands…',
+'What will <em>YOU</em> do about it?'];
+const stage=document.getElementById('stage');let current=0;
+titles.forEach((t,i)=>{const s=document.createElement('section');s.className='slide'+(i===0?' active':'');s.innerHTML='<img src="slides/slide-'+String(i+1).padStart(2,'0')+'.webp" alt="" onerror="this.remove();this.parentElement.innerHTML=\'<div class=\\'fallback\\'> '+t+' </div>\'">';stage.appendChild(s)});
+const slides=[...document.querySelectorAll('.slide')];function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));document.getElementById('count').textContent=(current+1)+' / '+slides.length;document.getElementById('progress').style.width=((current+1)/slides.length*100)+'%'}
+function next(){show(current+1)}function prev(){show(current-1)}document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;document.getElementById('full').onclick=()=>document.documentElement.requestFullscreen?.();document.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();next()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}if(e.key.toLowerCase()==='f')document.documentElement.requestFullscreen?.()});let x=0;stage.addEventListener('touchstart',e=>x=e.changedTouches[0].screenX);stage.addEventListener('touchend',e=>{let d=e.changedTouches[0].screenX-x;if(Math.abs(d)>45)(d<0?next:prev)()});show(0);
+</script></body></html>
